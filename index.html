@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> قصتنا </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=El+Messiri:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #c3eaff; /* Light Blue - for new beginnings */
+            --secondary-color: #0077b6; /* Deep Blue */
+            --accent-color: #48cae4; /* Bright Blue */
+            --text-dark: #003049;
+            --card-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'El Messiri', sans-serif;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, #e0f7fa 0%, #a7d8f0 100%);
+        }
+        
+        @keyframes move-twink-back {
+            from {background-position:0 0;}
+            to {background-position:-10000px 5000px;}
+        }
+        .stars, .twinkling {
+          position:absolute;
+          top:0;
+          left:0;
+          right:0;
+          bottom:0;
+          width:100%;
+          height:100%;
+          display:block;
+        }
+        .stars {
+          background:#000 url(https://www.script-tutorials.com/demos/360/images/stars.png) repeat top center;
+          z-index:-2;
+        }
+        .twinkling{
+          background:transparent url(https://www.script-tutorials.com/demos/360/images/twinkling.png) repeat top center;
+          z-index:-1;
+          animation:move-twink-back 200s linear infinite;
+        }
+
+        .container {
+            z-index: 1;
+            max-width: 900px;
+            width: 95%;
+            background-color: var(--card-bg);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeInScale 1.5s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            color: var(--secondary-color);
+            font-family: 'Cairo', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+        }
+
+        .surprises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .surprise-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f7f9fb 100%);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+
+        .surprise-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 119, 182, 0.2);
+        }
+
+        .surprise-card i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .surprise-card h2 {
+            font-size: 1.7rem;
+            color: var(--secondary-color);
+            font-family: 'Cairo', sans-serif;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .surprise-card p, .surprise-card ul {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            width: 85%;
+            max-width: 600px;
+            text-align: center; /* Center content for the new feature */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: slideIn 0.6s ease-out forwards;
+        }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-50px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .close-btn { color: #aaa; position: absolute; left: 25px; top: 15px; font-size: 35px; cursor: pointer; }
+        
+        .quality-display {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 20px 0;
+            transition: opacity 0.5s ease;
+        }
+
+        button.discover-btn {
+            background-color: var(--accent-color);
+            color: white; border: none; padding: 12px 30px; border-radius: 50px;
+            font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: bold;
+            cursor: pointer; transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 15px;
+        }
+        button.discover-btn:hover { background-color: var(--secondary-color); transform: scale(1.05); }
+
+        #firstsList {
+            list-style: none; padding: 0; text-align: right;
+        }
+        #firstsList li {
+            font-size: 1.1rem; padding: 10px; border-bottom: 1px solid #eee;
+            opacity: 0; transform: translateX(20px); animation: listItemFadeIn 0.5s ease-out forwards;
+        }
+        #firstsList li i { margin-left: 10px; color: var(--accent-color); }
+        #firstsList li:nth-child(1) { animation-delay: 0.2s; }
+        #firstsList li:nth-child(2) { animation-delay: 0.4s; }
+        #firstsList li:nth-child(3) { animation-delay: 0.6s; }
+        #firstsList li:nth-child(4) { animation-delay: 0.8s; }
+        #firstsList li:nth-child(5) { animation-delay: 1.0s; }
+        @keyframes listItemFadeIn { to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <div class="container">
+        <h1> لفاطمة الزهراء </h1>كيقولو أن أجمل القصص هي اللي كتبدا بعفوية. هاد الصفحة هي بداية قصتنا، بداية شي حاجة زوينة... بداية ديالنا.</p>
+
+        <div class="surprises-grid">
+            
+            <div class="surprise-card" id="openMomentCard">
+                <i class="fas fa-sparkles"></i>
+                <h2>لحظة خاصة</h2>
+                <p>كاين واحد اللحظة فهاد اليومين اللي فاتت، ماغاديش نساها...</p>
+            </div>
+
+            <div class="surprise-card" id="openQualitiesCard">
+                <i class="fas fa-gem"></i>
+                <h2>كنز الصفات</h2>
+                <p>بعض الأشياء الرائعة التي لاحظتها فيكِ...</p>
+            </div>
+
+            <div class="surprise-card" id="openPromiseCard">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h2>وعد بسيط</h2>
+                <p>ماشي وعود كبيرة، ولكن وعد من القلب لهاد الرحلة اللي غنبداو.</p>
+            </div>
+
+            <div class="surprise-card" id="openFirstsCard">
+                <i class="fas fa-clipboard-list"></i>
+                <h2>مغامراتنا الأولى</h2>
+                <p>قائمة صغيرة بالحوايج الزوينة اللي كنتسنى نعيشها معاك.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="momentModal" class="modal">
+        <div class="modal-content" style="text-align: right;">
+            <span class="close-btn">×</span>
+            <h2>اللحظة اللي بقات فبالي...</h2>
+            <p>يمكن تبان ليك حاجة عادية، ولكن ديك المرة فاش ضحكتي من قلبك... ديك اللحظة بالضبط، حسيت أن هاد الإنسانة فيها شي حاجة خاصة. ضحكتك فيها براءة وفرحة خلاتني نبتسم بلا ما نحس. ديك اللحظة هي اللي تأكدت فيها أنني بغيت نعرفك أكثر.</p>
+        </div>
+    </div>
+    
+    <div id="qualitiesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">×</span>
+            <h2>أشياء رائعة فيكِ</h2>
+            <p>كلما ضغطتِ على الزر، ستكتشفين شيئاً جديداً يعجبني فيكِ...</p>
+            <div class="quality-display" id="qualityDisplay">
+                <i class="fas fa-heart"></i>
+            </div>
+            <button class="discover-btn" id="newQualityBtn">اكتشفي شيئاً آخر</button>
+        </div>
+    </div>
+
+    <div id="promiseModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">×</span>
+            <h2>وعد بسيط مني ليكِ</h2>
+            <p style="font-size: 1.5rem; text-align: center; font-weight: bold; color: var(--secondary-color);">
+                "كنواعدك أنني غانكون ديما صريح معاك، ونسمع ليك، ونحتارمك. ونحاولو بجوج نخليو هاد البداية تكبر وتولي شي حاجة اللي كنفتخروا بيها."
+            </p>
+        </div>
+    </div>
+    
+    <div id="firstsModal" class="modal">
+        <div class="modal-content" style="text-align: right;">
+            <span class="close-btn">×</span>
+            <h2>مغامراتنا الأولى اللي كنتسناو</h2>
+            <ul id="firstsList">
+                <li><i class="fas fa-check"></i> أول محادثة طويلة حتى للصباح</li>
+                <li><i class="fas fa-mug-hot"></i> أول قهوة نشربوها بجوج</li>
+                <li><i class="fas fa-film"></i> أول فيلم نتفرجوا فيه</li>
+                <li><i class="fas fa-sun"></i> أول غروب شمس نشوفوه مع بعضياتنا</li>
+                <li><i class="fas fa-road"></i> أول مغامرة صغيرة نديروها</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.style.display = 'flex';
+        }
+        function closeModal() {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => modal.style.display = 'none');
+        }
+
+        document.getElementById('openMomentCard').onclick = () => openModal('momentModal');
+        document.getElementById('openQualitiesCard').onclick = () => openModal('qualitiesModal'); // الربط الجديد
+        document.getElementById('openPromiseCard').onclick = () => openModal('promiseModal');
+        document.getElementById('openFirstsCard').onclick = () => openModal('firstsModal');
+
+        document.querySelectorAll('.close-btn').forEach(btn => btn.onclick = closeModal);
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                closeModal();
+            }
+        }
+
+        // --- JavaScript الخاص بميزة "كنز الصفات" ---
+        const qualities = [
+            // غيّر هذه القائمة بالملاحظات الحقيقية ديالك
+            "طريقة ضحكتك العفوية.",
+            "حماسك وأنتِ تتحدثين عن شيء تحبينه.",
+            "الهدوء الذي في صوتك.",
+            "نظرة عينيكِ الصادقة.",
+            "لطفك في التعامل مع الآخرين.",
+            "ذكاؤك وطريقة تفكيرك.",
+            "ابتسامتك التي تضيء كل شيء."
+        ];
+        const qualityDisplay = document.getElementById('qualityDisplay');
+        const newQualityBtn = document.getElementById('newQualityBtn');
+
+        newQualityBtn.onclick = function() {
+            const randomIndex = Math.floor(Math.random() * qualities.length);
+            qualityDisplay.style.opacity = '0'; // لجعل التأثير أجمل
+            setTimeout(() => {
+                qualityDisplay.innerHTML = `<span>${qualities[randomIndex]}</span>`;
+                qualityDisplay.style.opacity = '1';
+            }, 300); // 0.3 ثانية
+        }
+    </script>
+</body>
+</html>
